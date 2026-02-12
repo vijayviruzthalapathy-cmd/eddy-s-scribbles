@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eddy's Scribble</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{background:#fff;color:#000;overflow-x:hidden;}
+
+/* Announcement */
+.topbar{
+background:#FFD600;
+padding:8px;
+text-align:center;
+font-weight:600;
+}
+
+/* Navbar */
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 20px;
+background:#000;
+color:#FFD600;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo img{height:40px;}
+
+.icons span{
+margin-left:15px;
+cursor:pointer;
+font-size:20px;
+}
+
+/* Side Menu */
+.sidemenu{
+position:fixed;
+top:0;
+left:-250px;
+width:250px;
+height:100%;
+background:#000;
+color:#FFD600;
+padding:30px 20px;
+transition:0.4s;
+z-index:2000;
+}
+
+.sidemenu a{
+display:block;
+color:#FFD600;
+text-decoration:none;
+margin:15px 0;
+font-weight:500;
+}
+
+.sidemenu.active{left:0;}
+
+/* Hero */
+.hero{
+height:90vh;
+background:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),
+url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85');
+background-size:cover;
+background-position:center;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:#FFD600;
+padding:20px;
+}
+
+.hero h1{font-size:42px;font-weight:800;}
+.hero p{margin:15px 0;font-size:18px;}
+
+.btn{
+background:#FFD600;
+color:#000;
+padding:12px 25px;
+border:none;
+font-weight:600;
+cursor:pointer;
+border-radius:30px;
+}
+
+/* Section */
+.section{padding:60px 20px;text-align:center;}
+.section h2{font-size:30px;margin-bottom:30px;}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:#000;
+color:#FFD600;
+padding:20px;
+border-radius:15px;
+transition:0.3s;
+}
+
+.card:hover{transform:translateY(-10px);}
+.card img{width:100%;border-radius:10px;}
+.card h3{margin:10px 0;}
+
+/* Cart Drawer */
+.cart{
+position:fixed;
+right:-350px;
+top:0;
+width:350px;
+height:100%;
+background:#fff;
+box-shadow:-3px 0 10px rgba(0,0,0,0.3);
+padding:20px;
+transition:0.4s;
+z-index:3000;
+overflow-y:auto;
+}
+
+.cart.active{right:0;}
+
+.cart h2{margin-bottom:20px;}
+
+.cart-item{
+display:flex;
+justify-content:space-between;
+margin-bottom:10px;
+}
+
+.checkout{
+margin-top:20px;
+background:#000;
+color:#FFD600;
+padding:12px;
+text-align:center;
+cursor:pointer;
+}
+
+/* Footer */
+footer{
+background:#000;
+color:#FFD600;
+text-align:center;
+padding:20px;
+margin-top:50px;
+}
+
+/* Floating WhatsApp */
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#FFD600;
+color:#000;
+padding:15px;
+border-radius:50%;
+font-weight:bold;
+text-decoration:none;
+}
+
+</style>
+</head>
+<body>
+
+<div class="topbar">🔥 Premium Yellow Collection Live Now</div>
+
+<nav>
+<div onclick="toggleMenu()">☰</div>
+<div class="logo">
+<img src="logo.png">
+</div>
+<div class="icons">
+<span onclick="toggleCart()">🛒</span>
+</div>
+</nav>
+
+<!-- Side Menu -->
+<div class="sidemenu" id="menu">
+<a href="#">Shop</a>
+<a href="#">Best Sellers</a>
+<a href="#">Contact</a>
+</div>
+
+<!-- Cart -->
+<div class="cart" id="cart">
+<h2>Your Cart</h2>
+<div id="cart-items"></div>
+<div class="checkout">Checkout</div>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+<div>
+<h1>Luxury Yellow Collection</h1>
+<p>Premium Metal & Interior Decor</p>
+<button class="btn">Shop Now</button>
+</div>
+</section>
+
+<!-- Products -->
+<section class="section">
+<h2>Best Sellers</h2>
+<div class="products">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7">
+<h3>Metal Wall Art</h3>
+<p>₹1999</p>
+<button class="btn" onclick="addToCart('Metal Wall Art',1999)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1493666438817-866a91353ca9">
+<h3>Luxury Lights</h3>
+<p>₹2499</p>
+<button class="btn" onclick="addToCart('Luxury Lights',2499)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511">
+<h3>Designer Mirror</h3>
+<p>₹2999</p>
+<button class="btn" onclick="addToCart('Designer Mirror',2999)">Add to Cart</button>
+</div>
+
+</div>
+</section>
+
+<footer>
+© 2026 Eddy's Scribble | Built by Vijay
+</footer>
+
+<a href="https://wa.me/91YOURNUMBER" class="whatsapp">W</a>
+
+<script>
+function toggleMenu(){
+document.getElementById("menu").classList.toggle("active");
+}
+
+function toggleCart(){
+document.getElementById("cart").classList.toggle("active");
+}
+
+let cartItems=[];
+
+function addToCart(name,price){
+cartItems.push({name,price});
+displayCart();
+toggleCart();
+}
+
+function displayCart(){
+let container=document.getElementById("cart-items");
+container.innerHTML="";
+let total=0;
+cartItems.forEach(item=>{
+total+=item.price;
+container.innerHTML+=`<div class="cart-item">
+<span>${item.name}</span>
+<span>₹${item.price}</span>
+</div>`;
+});
+container.innerHTML+=`<hr><h3>Total: ₹${total}</h3>`;
+}
+</script>
+
+</body>
+  </html>
+  
